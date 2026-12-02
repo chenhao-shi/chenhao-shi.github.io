@@ -28,10 +28,6 @@ description: 石晨昊的研究主页，关注具身智能、机器人数据与�
   }
 
   .research-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
-    align-items: center;
-    gap: clamp(1.5rem, 4vw, 3.75rem);
     padding: clamp(1.5rem, 4vw, 3.5rem);
     background: var(--home-surface);
     border: 1px solid var(--home-rule);
@@ -63,6 +59,7 @@ description: 石晨昊的研究主页，关注具身智能、机器人数据与�
   }
 
   .research-intro {
+    max-width: 44rem;
     margin: 0;
     font-size: 1.06rem;
     line-height: 1.8;
@@ -91,28 +88,6 @@ description: 石晨昊的研究主页，关注具身智能、机器人数据与�
   .research-bio p {
     margin: 0.45rem 0 0;
     line-height: 1.6;
-  }
-
-  .research-hero figure {
-    margin: 0;
-  }
-
-  .research-hero figure a {
-    display: block;
-    border-radius: 0.8rem;
-  }
-
-  .research-hero img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 0.8rem;
-  }
-
-  .research-hero figcaption {
-    margin-top: 0.6rem;
-    color: var(--home-muted);
-    font-size: 0.875rem;
   }
 
   .research-selected {
@@ -209,10 +184,6 @@ description: 石晨昊的研究主页，关注具身智能、机器人数据与�
   }
 
   @media (max-width: 690px) {
-    .research-hero {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
     .research-selected .bibliography > li > .row {
       grid-template-columns: minmax(0, 1fr);
       gap: 0.6rem;
@@ -226,26 +197,18 @@ description: 石晨昊的研究主页，关注具身智能、机器人数据与�
 
 <div class="research-home">
   <section class="research-hero" aria-labelledby="research-name">
-    <div>
-      <h1 id="research-name"><span lang="en">Chenhao Shi</span><span class="research-name-zh">石晨昊</span></h1>
-      <p class="research-affiliation" lang="en">Current Robotics · East China Normal University</p>
-      <p class="research-intro">我研究<strong>具身智能与机器人数据</strong>，关注如何用不同来源的训练数据，让机器人学会操作并把能力迁移到新环境。</p>
-      <div class="research-links">
-        <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}&amp;hl=en">Google Scholar</a>
-        <a href="#selected-publications">精选论文</a>
-        <a href="{{ '/projects/' | relative_url }}">研究项目</a>
-      </div>
-      <details class="research-bio">
-        <summary lang="en">English bio</summary>
-        <p lang="en">I work on embodied AI and robot data, studying how different sources of training data support robot manipulation and generalization.</p>
-      </details>
+    <h1 id="research-name"><span lang="en">Chenhao Shi</span><span class="research-name-zh">石晨昊</span></h1>
+    <p class="research-affiliation" lang="en">Current Robotics · East China Normal University</p>
+    <p class="research-intro">我研究<strong>具身智能与机器人数据</strong>，关注如何用不同来源的训练数据，让机器人学会操作并把能力迁移到新环境。</p>
+    <div class="research-links">
+      <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}&amp;hl=en">Google Scholar</a>
+      <a href="#selected-publications">精选论文</a>
+      <a href="{{ '/projects/' | relative_url }}">研究项目</a>
     </div>
-    <figure>
-      <a href="{{ '/projects/robot-manipulation-data/#demo-video' | relative_url }}" aria-label="观看完整的 CVPR 2026 机器人操作演示">
-        <img src="{{ '/assets/img/publication_preview/robot-manipulation-cover.webp' | relative_url }}" width="960" height="540" alt="双臂机器人在桌面上同时抓取两个瓶子">
-      </a>
-      <figcaption>CVPR 2026 Findings · 双臂机器人操作演示</figcaption>
-    </figure>
+    <details class="research-bio">
+      <summary lang="en">English bio</summary>
+      <p lang="en">I work on embodied AI and robot data, studying how different sources of training data support robot manipulation and generalization.</p>
+    </details>
   </section>
 
   <section id="selected-publications" class="research-selected" aria-labelledby="research-papers">
