@@ -2,7 +2,7 @@
 layout: default
 title: 首页
 permalink: /
-description: 石晨昊的研究主页，关注具身智能、机器人数据与视觉。
+description: 石晨昊的研究主页，关注具身智能、人形机器人模型与机器人数据。
 ---
 
 <style>
@@ -51,30 +51,29 @@ description: 石晨昊的研究主页，关注具身智能、机器人数据与�
     letter-spacing: 0;
   }
 
-  .research-affiliation {
-    margin: 1.05rem 0 0.65rem;
-    color: var(--home-accent);
-    font-size: 0.94rem;
-    font-weight: 650;
-  }
-
   .research-intro {
     max-width: 44rem;
-    margin: 0;
+    margin-top: 1.05rem;
     font-size: 1.06rem;
     line-height: 1.8;
   }
 
-  .research-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem 1.1rem;
+  .research-intro p {
+    margin: 0;
+  }
+
+  .research-intro p + p {
+    margin-top: 0.55rem;
+  }
+
+  .research-scholar {
     margin: 0.95rem 0 0;
     font-size: 0.92rem;
     font-weight: 650;
   }
 
   .research-bio {
+    max-width: 44rem;
     margin-top: 0.8rem;
     font-size: 0.92rem;
   }
@@ -90,6 +89,7 @@ description: 石晨昊的研究主页，关注具身智能、机器人数据与�
     line-height: 1.6;
   }
 
+  .research-experience,
   .research-selected {
     margin-top: clamp(2.3rem, 5vw, 4rem);
     scroll-margin-top: 5rem;
@@ -112,9 +112,49 @@ description: 石晨昊的研究主页，关注具身智能、机器人数据与�
     letter-spacing: -0.045em;
   }
 
+  .research-section-header h2 span {
+    margin-left: 0.45rem;
+    color: var(--home-muted);
+    font-size: 0.55em;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
   .research-section-header a {
     font-size: 0.94rem;
     font-weight: 650;
+  }
+
+  .research-experience-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .research-experience-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.3rem 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--home-rule);
+  }
+
+  .research-experience-list h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 650;
+  }
+
+  .research-experience-list p {
+    margin: 0.25rem 0 0;
+    line-height: 1.55;
+  }
+
+  .research-experience-date {
+    color: var(--home-muted);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
   }
 
   .research-selected .publications,
@@ -184,6 +224,10 @@ description: 石晨昊的研究主页，关注具身智能、机器人数据与�
   }
 
   @media (max-width: 690px) {
+    .research-experience-list li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .research-selected .bibliography > li > .row {
       grid-template-columns: minmax(0, 1fr);
       gap: 0.6rem;
@@ -198,17 +242,38 @@ description: 石晨昊的研究主页，关注具身智能、机器人数据与�
 <div class="research-home">
   <section class="research-hero" aria-labelledby="research-name">
     <h1 id="research-name"><span lang="en">Chenhao Shi</span><span class="research-name-zh">石晨昊</span></h1>
-    <p class="research-affiliation" lang="en">Current Robotics · East China Normal University</p>
-    <p class="research-intro">我研究<strong>具身智能与机器人数据</strong>，关注如何用不同来源的训练数据，让机器人学会操作并把能力迁移到新环境。</p>
-    <div class="research-links">
-      <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}&amp;hl=en">Google Scholar</a>
-      <a href="#selected-publications">精选论文</a>
-      <a href="{{ '/projects/' | relative_url }}">研究项目</a>
+    <div class="research-intro">
+      <p>我目前在 <strong lang="en">Current Robotics</strong> 从事具身智能研究，主要关注人形机器人模型和机器人数据。</p>
+      <p>我于 2026 年获<strong>华东师范大学计算机技术硕士学位</strong>。硕士期间，我在<strong>机器智能与视觉（<span lang="en">Machine Intelligence and Vision, MIV</span>）实验室</strong>研究具身智能与多模态学习，师从张桂戌教授和方发明教授。</p>
     </div>
-    <details class="research-bio">
-      <summary lang="en">English bio</summary>
-      <p lang="en">I work on embodied AI and robot data, studying how different sources of training data support robot manipulation and generalization.</p>
+    <p class="research-scholar"><a lang="en" href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}&amp;hl=en">Google Scholar</a></p>
+    <details class="research-bio" lang="en">
+      <summary>English Bio</summary>
+      <p>I work on embodied AI at Current Robotics, focusing on humanoid robot models and robot data.</p>
+      <p>I received my master’s degree in Computer Technology from East China Normal University in 2026. At the Machine Intelligence and Vision (MIV) Lab, I studied embodied AI and multimodal learning under the supervision of Professors Guixu Zhang and Faming Fang.</p>
     </details>
+  </section>
+
+  <section class="research-experience" aria-labelledby="research-work">
+    <header class="research-section-header">
+      <h2 id="research-work">工作经历 <span lang="en">Experience</span></h2>
+    </header>
+    <ul class="research-experience-list" role="list">
+      <li>
+        <div>
+          <h3 lang="en">Current Robotics</h3>
+          <p>具身智能研究，聚焦人形机器人模型与机器人数据</p>
+        </div>
+        <span class="research-experience-date">目前</span>
+      </li>
+      <li>
+        <div>
+          <h3>美的 AI 研究院</h3>
+          <p>具身智能算法研究，探索不同来源的机器人数据如何影响机器人操作学习</p>
+        </div>
+        <span class="research-experience-date"><time datetime="2025-04">2025.04</time>–<time datetime="2026-01">2026.01</time></span>
+      </li>
+    </ul>
   </section>
 
   <section id="selected-publications" class="research-selected" aria-labelledby="research-papers">
