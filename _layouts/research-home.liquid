@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="{{ page.lang }}" class="research-page" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta name="color-scheme" content="light">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;">
+    <title>{{ page.name | escape }}</title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page.name | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:locale" content="{{ page.og_locale }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
+    <link rel="alternate" hreflang="zh-CN" href="{{ '/zh/' | absolute_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>">
+    <link rel="stylesheet" href="{{ '/assets/css/tailwind.css' | relative_url | bust_file_cache }}">
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
+    <link rel="stylesheet" href="{{ '/assets/css/jekyll-pygments-themes-github.css' | relative_url | bust_file_cache }}">
+    {% if site.plugins contains 'al_icons' %}{% include plugins/al_icons_styles.liquid %}{% endif %}
+    {% if site.plugins contains 'al_img_tools' %}{% include plugins/al_img_tools_styles.liquid %}{% endif %}
+    <style>
+      .research-page {
+        --global-bg-color: #fcfcfa;
+        --global-text-color: #1c2732;
+        --global-text-color-light: #54616d;
+        --global-theme-color: #245383;
+        --global-hover-color: #245383;
+        --global-divider-color: #dfe4e8;
+        --global-card-bg-color: #fff;
+      }
+
+      .research-page body {
+        margin: 0;
+        min-width: 0;
+        font-family: "Avenir Next", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+        font-size: 1rem;
+        font-weight: 400;
+      }
+
+      .research-container {
+        width: min(calc(100% - 2.5rem), 62.5rem);
+        margin-inline: auto;
+      }
+
+      .research-page :is(a, button, video):focus-visible {
+        outline: 2px solid var(--global-theme-color);
+        outline-offset: 3px;
+      }
+
+      .research-header {
+        border-bottom: 1px solid var(--global-divider-color);
+      }
+
+      .research-header .research-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.35rem 0.9rem;
+        min-height: 4.1rem;
+        padding-block: 0.55rem;
+      }
+
+      .research-nav,
+      .research-language,
+      .research-paper-links {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem 1.15rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .research-nav,
+      .research-paper-links {
+        flex-wrap: wrap;
+      }
+
+      .research-nav a {
+        color: var(--global-text-color);
+      }
+
+      .research-language {
+        flex: none;
+        gap: 0.15rem;
+        padding: 0.18rem;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 0.5rem;
+      }
+
+      .research-language a {
+        display: grid;
+        min-height: 2rem;
+        padding-inline: 0.52rem;
+        place-items: center;
+        border-radius: 0.32rem;
+      }
+
+      .research-language a[aria-current="page"] {
+        color: var(--global-theme-color);
+        background: #e8eff6;
+      }
+
+      .research-hero {
+        display: grid;
+        grid-template-areas: "name avatar" "bio avatar";
+        grid-template-columns: minmax(0, 1fr) 10rem;
+        align-items: start;
+        column-gap: clamp(2rem, 6vw, 5rem);
+        padding-top: clamp(2.4rem, 5.8vw, 4.65rem);
+      }
+
+      .research-name {
+        grid-area: name;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.2rem 0.85rem;
+        margin: 0;
+        font-size: clamp(2.55rem, 5vw, 3.65rem);
+        font-weight: 700;
+        line-height: 1.04;
+        letter-spacing: -0.048em;
+      }
+
+      .research-name-alt {
+        color: var(--global-text-color-light);
+        font-size: 0.42em;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+
+      .research-avatar {
+        grid-area: avatar;
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .research-intro {
+        grid-area: bio;
+        max-width: 43rem;
+        margin-top: 1rem;
+        line-height: 1.72;
+      }
+
+      .research-intro p {
+        margin: 0 0 0.62rem;
+      }
+
+      .research-intro strong {
+        font-weight: 650;
+      }
+
+      .research-scholar {
+        display: inline-block;
+        margin-top: 0.15rem;
+        font-size: 0.93rem;
+        font-weight: 650;
+      }
+
+      .research-section {
+        margin-top: clamp(2.15rem, 4.5vw, 3.6rem);
+        scroll-margin-top: 1rem;
+      }
+
+      .research-section-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.45rem 1rem;
+        padding-bottom: 0.62rem;
+        border-bottom: 1px solid var(--global-divider-color);
+      }
+
+      .research-section-heading h2 {
+        margin: 0;
+        font-size: clamp(1.6rem, 3vw, 2rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .research-experience,
+      .research-papers .publications,
+      .research-papers .bibliography {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .research-experience > li,
+      .research-papers .bibliography > li {
+        margin: 0;
+        padding-block: 1rem;
+        border-bottom: 1px solid var(--global-divider-color);
+      }
+
+      .research-experience > li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 0.2rem 1.25rem;
+      }
+
+      .research-experience h3 {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+
+      .research-experience p {
+        margin: 0.2rem 0 0;
+        line-height: 1.55;
+      }
+
+      .research-experience-date {
+        color: var(--global-text-color-light);
+        font-size: 0.9rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .research-papers .bibliography > li > .row {
+        display: grid;
+        grid-template-columns: minmax(9rem, 12.5rem) minmax(0, 1fr);
+        align-items: center;
+        gap: 1.4rem;
+        margin: 0;
+      }
+
+      .research-papers .bibliography > li > .row > div {
+        min-width: 0;
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .research-papers .bibliography .abbr abbr {
+        width: fit-content !important;
+        margin: 0 0 0.4rem;
+        font-size: 0.75rem;
+      }
+
+      .research-papers .bibliography .abbr figure {
+        width: 100%;
+        margin: 0;
+      }
+
+      .research-papers .bibliography .preview {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 0.5rem;
+        box-shadow: none;
+      }
+
+      .research-papers .bibliography .title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      .research-papers .bibliography :is(.author, .periodical) {
+        margin-top: 0.2rem;
+        line-height: 1.5;
+      }
+
+      .research-footer {
+        padding-block: 1.5rem 2.5rem;
+        color: var(--global-text-color-light);
+        font-size: 0.85rem;
+      }
+
+      @media (max-width: 650px) {
+        .research-hero {
+          grid-template-areas: "name avatar" "bio bio";
+          grid-template-columns: minmax(0, 1fr) 6rem;
+          column-gap: 1rem;
+          align-items: center;
+        }
+
+        .research-name {
+          font-size: clamp(2rem, 7.5vw, 2.75rem);
+        }
+
+        .research-name-alt {
+          flex-basis: 100%;
+          font-size: 0.5em;
+        }
+
+        .research-experience > li,
+        .research-papers .bibliography > li > .row {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .research-papers .bibliography > li > .row {
+          gap: 0.65rem;
+        }
+
+        .research-papers .bibliography .abbr {
+          max-width: 20rem;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .research-container {
+          width: calc(100% - 2rem);
+        }
+
+        .research-nav {
+          gap: 0.3rem 0.7rem;
+          font-size: 0.83rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="research-header">
+      <div class="research-container">
+        <nav class="research-nav" aria-label="{{ page.navigation_label | escape }}">
+          <a href="#about">{{ page.about_label }}</a>
+          <a href="#experience">{{ page.experience_label }}</a>
+          <a href="#selected-publications">{{ page.papers_label }}</a>
+        </nav>
+        <nav class="research-language" aria-label="{{ page.language_label | escape }}">
+          <a href="{{ '/' | relative_url }}" lang="en" hreflang="en" aria-label="English"{% if page.lang == 'en' %} aria-current="page"{% endif %}>EN</a>
+          <a href="{{ '/zh/' | relative_url }}" lang="zh-CN" hreflang="zh-CN"{% if page.lang == 'zh-CN' %} aria-current="page"{% endif %}>中文</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="research-container">
+      <section id="about" class="research-hero" aria-labelledby="research-name">
+        <h1 id="research-name" class="research-name">
+          <span>{{ page.name }}</span>
+          <span class="research-name-alt" lang="{{ page.other_lang }}">{{ page.other_name }}</span>
+        </h1>
+        <img class="research-avatar" src="{{ '/assets/img/chenhao-shi-avatar.webp' | relative_url | bust_file_cache }}" width="512" height="512" alt="{{ page.avatar_alt | escape }}">
+        <div class="research-intro">
+          {{ content }}
+          <a class="research-scholar" lang="en" href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}&amp;hl=en">Google Scholar</a>
+        </div>
+      </section>
+
+      <section id="experience" class="research-section" aria-labelledby="research-work">
+        <header class="research-section-heading">
+          <h2 id="research-work">{{ page.experience_label }}</h2>
+        </header>
+        <ul class="research-experience" role="list">
+          {% for job in page.experience %}
+            <li>
+              <div>
+                <h3{% if job.lang %} lang="{{ job.lang }}"{% endif %}>{{ job.organization }}</h3>
+                <p>{{ job.summary }}</p>
+              </div>
+              <span class="research-experience-date">{{ job.period }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section id="selected-publications" class="research-section research-papers" aria-labelledby="research-selected">
+        <header class="research-section-heading">
+          <h2 id="research-selected">{{ page.selected_label }}</h2>
+          <div class="research-paper-links">
+            <a href="{{ '/publications/' | relative_url }}">{{ page.all_papers_label }}</a>
+            <a href="{{ '/projects/' | relative_url }}">{{ page.projects_label }}</a>
+          </div>
+        </header>
+        <div lang="en">{% include selected_papers.liquid %}</div>
+      </section>
+    </main>
+
+    <footer class="research-container research-footer">
+      © {{ 'now' | date: '%Y' }} {{ page.name }} ·
+      <a lang="en" href="https://github.com/alshedivat/al-folio">al-folio</a> ·
+      <a lang="en" href="https://pages.github.com/">GitHub Pages</a>
+    </footer>
+
+    {% include scripts.liquid %}
+  </body>
+</html>
