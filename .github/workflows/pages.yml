@@ -27,7 +27,7 @@ jobs:
           node-version: "22"
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3.5"
+          ruby-version: "3.3"
           bundler-cache: true
       - name: Build al-folio
         run: bundle exec jekyll build --trace
