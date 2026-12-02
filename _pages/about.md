@@ -5,7 +5,7 @@ permalink: /
 lang: en
 og_locale: en_US
 description: Chenhao Shi’s research homepage. Embodied AI, humanoid robot models, and robot data.
-name: Chenhao Shi
+profile_name: Chenhao Shi
 other_name: 石晨昊
 other_lang: zh-CN
 avatar_alt: Illustrated avatar of Chenhao Shi

@@ -5,7 +5,7 @@ permalink: /zh/
 lang: zh-CN
 og_locale: zh_CN
 description: 石晨昊的研究主页，关注具身智能、人形机器人模型与机器人数据。
-name: 石晨昊
+profile_name: 石晨昊
 other_name: Chenhao Shi
 other_lang: en
 avatar_alt: 石晨昊的插画头像
