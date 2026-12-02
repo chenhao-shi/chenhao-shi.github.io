@@ -6,9 +6,9 @@
     <meta name="description" content="{{ page.description | escape }}">
     <meta name="color-scheme" content="light">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;">
-    <title>{{ page.name | escape }}</title>
+    <title>{{ page.profile_name | escape }}</title>
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ page.name | escape }}">
+    <meta property="og:title" content="{{ page.profile_name | escape }}">
     <meta property="og:description" content="{{ page.description | escape }}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
     <meta property="og:locale" content="{{ page.og_locale }}">
@@ -342,7 +342,7 @@
     <main class="research-container">
       <section id="about" class="research-hero" aria-labelledby="research-name">
         <h1 id="research-name" class="research-name">
-          <span>{{ page.name }}</span>
+          <span>{{ page.profile_name }}</span>
           <span class="research-name-alt" lang="{{ page.other_lang }}">{{ page.other_name }}</span>
         </h1>
         <img class="research-avatar" src="{{ '/assets/img/chenhao-shi-avatar.webp' | relative_url | bust_file_cache }}" width="512" height="512" alt="{{ page.avatar_alt | escape }}">
@@ -382,7 +382,7 @@
     </main>
 
     <footer class="research-container research-footer">
-      © {{ 'now' | date: '%Y' }} {{ page.name }} ·
+      © {{ 'now' | date: '%Y' }} {{ page.profile_name }} ·
       <a lang="en" href="https://github.com/alshedivat/al-folio">al-folio</a> ·
       <a lang="en" href="https://pages.github.com/">GitHub Pages</a>
     </footer>
