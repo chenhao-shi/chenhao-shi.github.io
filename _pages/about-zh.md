@@ -9,7 +9,7 @@ profile_name: 石晨昊
 other_name: Chenhao Shi
 other_lang: en
 avatar_alt: 石晨昊的插画头像
-role: 具身智能研究员
+role: 具身智能算法工程师
 experience_label: 工作经历
 education_label: 教育经历
 education:

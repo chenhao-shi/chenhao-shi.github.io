@@ -9,7 +9,7 @@ profile_name: Chenhao Shi
 other_name: 石晨昊
 other_lang: zh-CN
 avatar_alt: Illustrated avatar of Chenhao Shi
-role: Embodied AI Researcher
+role: Embodied AI Algorithm Engineer
 experience_label: Experience
 education_label: Education
 education:
