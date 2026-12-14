@@ -1,0 +1,62 @@
+{% assign home = '/' %}
+{% assign prefix = '/en' %}
+{% assign zh_path = page.url | remove_first: '/en' %}
+{% assign en_path = page.url %}
+{% if page.lang == 'zh-CN' %}
+  {% assign home = '/zh/' %}
+  {% assign prefix = '' %}
+  {% assign en_path = '/en' | append: page.url %}
+{% endif %}
+{% if page.profile_name %}
+  {% assign en_path = '/' %}
+  {% assign zh_path = '/zh/' %}
+{% endif %}
+<!doctype html>
+<html lang="{{ page.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+    <title>{% unless page.profile_name %}{{ page.title | escape }} · {% endunless %}Chenhao Shi 石晨昊</title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page.profile_name | default: page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ '/assets/img/chenhao-shi-avatar.webp' | absolute_url }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="alternate" hreflang="en" href="{{ en_path | absolute_url }}">
+    <link rel="alternate" hreflang="zh-CN" href="{{ zh_path | absolute_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ en_path | absolute_url }}">
+    <link rel="icon" href="{{ '/assets/img/chenhao-shi-avatar.webp' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url | bust_file_cache }}">
+    <script defer src="{{ '/assets/js/research.js' | relative_url | bust_file_cache }}"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="{{ home | relative_url }}" aria-label="Chenhao Shi">CS<span>.</span></a>
+        <nav aria-label="{% if prefix == '' %}主导航{% else %}Navigation{% endif %}">
+          <a href="{{ home | relative_url }}#about">{% if prefix == '' %}简介{% else %}About{% endif %}</a>
+          <a href="{{ home | relative_url }}#selected-publications">{% if prefix == '' %}论文{% else %}Research{% endif %}</a>
+          <a href="{{ home | relative_url }}#experience">{% if prefix == '' %}经历{% else %}Experience{% endif %}</a>
+        </nav>
+        <nav class="lang" aria-label="Language / 语言">
+          <a lang="en" href="{{ en_path | relative_url }}"{% if page.lang == 'en' %} aria-current="page"{% endif %}>EN</a>
+          <a lang="zh-CN" href="{{ zh_path | relative_url }}"{% if page.lang == 'zh-CN' %} aria-current="page"{% endif %}>中文</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      {% if page.profile_name %}
+        {{ content }}
+      {% else %}
+        <article class="detail">
+          <h1>{{ page.title }}</h1>
+          {{ content }}
+        </article>
+      {% endif %}
+    </main>
+    <footer class="wrap">© {{ 'now' | date: '%Y' }} Chenhao Shi · <a href="https://github.com/alshedivat/al-folio">al-folio</a> · GitHub Pages</footer>
+  </body>
+</html>

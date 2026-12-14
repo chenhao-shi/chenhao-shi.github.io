@@ -1,5 +1,8 @@
 ---
-layout: page
+layout: research
+lang: zh-CN
+title_en: Taylor-Gaussians-Flow
+preview: taylor-gaussians-flow.webp
 title: Taylor-Gaussians-Flow
 description: 从单目视频重建动态场景，并合成新视角。
 importance: 2
@@ -10,3 +13,5 @@ importance: 2
 **论文** · *Taylor-Gaussians-Flow: Towards Non-uniform Motion for Novel View Synthesis from Monocular Video*，ICML 2026。石晨昊为共同作者。
 
 [查看论文（PMLR）](https://proceedings.mlr.press/v306/yan26b.html)
+
+![动态场景重建效果]({{ '/assets/img/publication_preview/taylor-gaussians-flow.webp' | relative_url }})

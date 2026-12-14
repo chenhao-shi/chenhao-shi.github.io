@@ -1,0 +1,16 @@
+---
+layout: research
+---
+{% assign projects = site.projects | sort: 'importance' %}
+{% for project in projects %}
+  {% assign title = project.title %}
+  {% assign url = project.url %}
+  {% if page.lang == 'en' %}
+    {% assign title = project.title_en %}
+    {% assign url = '/en' | append: url %}
+  {% endif %}
+  <a class="paper" href="{{ url | relative_url }}">
+    <img src="{{ project.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="">
+    <h2>{{ title }} ↗</h2>
+  </a>
+{% endfor %}

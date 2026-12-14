@@ -9,11 +9,8 @@ profile_name: Chenhao Shi
 other_name: 石晨昊
 other_lang: zh-CN
 avatar_alt: Illustrated avatar of Chenhao Shi
-navigation_label: Main navigation
-language_label: Language
-about_label: About
+role: Embodied AI Researcher
 experience_label: Experience
-papers_label: Publications
 selected_label: Selected Publications
 all_papers_label: All publications
 projects_label: Projects
@@ -26,6 +23,6 @@ experience:
     period: Apr 2025 – Jan 2026
 ---
 
-I work on embodied AI at **Current Robotics**, focusing on humanoid robot models and robot data.
+At **Current Robotics**, I work on models and training data for humanoid robots. I’m interested in how robots can learn skills that transfer to new environments from teleoperated demonstrations, simulation, and human videos.
 
 I received my master’s degree in Computer Technology from **East China Normal University** in 2026. At the **Machine Intelligence and Vision (MIV) Lab**, I studied embodied AI and multimodal learning under the supervision of Professors Guixu Zhang and Faming Fang.

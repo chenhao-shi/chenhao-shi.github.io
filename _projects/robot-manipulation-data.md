@@ -1,11 +1,14 @@
 ---
-layout: page
+layout: research
+lang: zh-CN
+title_en: Training data for robot manipulation
+preview: robot-manipulation-cover.webp
 title: 机器人操作中的训练数据
 description: 比较遥操作、仿真和人类视频在机器人操作学习中的作用。
 importance: 1
 ---
 
-机器人操作策略常用遥操作示范训练。这个项目比较了仿真轨迹和人类视频如何补充遥操作数据，并分别考察策略在训练场景和新场景中的表现。实验以遥操作数据为参照，分析不同数据来源在训练与泛化上的作用。
+一条真实遥操作示范，能用多少仿真轨迹替代？我们在三项机器人操作任务上用超过一万条轨迹训练 Diffusion Policy 和 π₀。就新场景中的泛化收益而言，约 8 条仿真轨迹相当于 1 条遥操作示范。加入人类视频对泛化的影响则因任务而异。
 
 **论文** · *Teleoperation, Simulation, or Human Video? Data Utilization Law for Robot Manipulation*，CVPR 2026 Findings。石晨昊为第一作者。
 
