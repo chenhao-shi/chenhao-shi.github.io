@@ -27,7 +27,7 @@ experience:
     lang: en
     summary: 具身智能研究，聚焦人形机器人模型与机器人数据。
     period: 目前
-  - organization: 美的 AI 研究院
+  - organization: Midea AI Research Group
     summary: 具身智能算法研究，探索不同来源的数据如何影响机器人操作学习。
     period: 2025.04–2026.01
 ---

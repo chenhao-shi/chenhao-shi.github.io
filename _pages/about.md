@@ -26,7 +26,7 @@ experience:
   - organization: Current Robotics
     summary: Embodied AI research focused on humanoid robot models and robot data.
     period: Present
-  - organization: Midea AI Research Institute
+  - organization: Midea AI Research Group
     summary: Researched embodied AI algorithms and how data from different sources affects robot manipulation learning.
     period: Apr 2025 – Jan 2026
 ---
