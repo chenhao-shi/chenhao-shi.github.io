@@ -32,13 +32,17 @@ layout: research
   </header>
   {% bibliography --template research-paper --group_by none --query @*[selected=true] %}
 </section>
-<section id="experience">
-  <h2>{{ page.experience_label }}</h2>
-  {% for job in page.experience %}
-    <div class="job">
-      <h3>{{ job.organization }}</h3>
-      <span>{{ job.period }}</span>
-      <p>{{ job.summary }}</p>
-    </div>
-  {% endfor %}
-</section>
+{% assign sections = 'experience,education' | split: ',' %}
+{% for section in sections %}
+  {% assign label = section | append: '_label' %}
+  <section id="{{ section }}" class="timeline">
+    <h2>{{ page[label] }}</h2>
+    {% for item in page[section] %}
+      <div class="job">
+        <h3>{{ item.organization }}</h3>
+        <span>{{ item.period }}</span>
+        <p>{{ item.summary }}</p>
+      </div>
+    {% endfor %}
+  </section>
+{% endfor %}

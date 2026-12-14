@@ -11,6 +11,14 @@ other_lang: zh-CN
 avatar_alt: Illustrated avatar of Chenhao Shi
 role: Embodied AI Researcher
 experience_label: Experience
+education_label: Education
+education:
+  - organization: East China Normal University
+    summary: Master’s in Computer Technology
+    period: 2023–2026
+  - organization: Hangzhou Normal University
+    summary: Bachelor’s in Computer Science and Technology
+    period: 2019–2023
 selected_label: Selected Publications
 all_papers_label: All publications
 projects_label: Projects
@@ -25,4 +33,4 @@ experience:
 
 At **Current Robotics**, I work on models and training data for humanoid robots. I’m interested in how robots can learn skills that transfer to new environments from teleoperated demonstrations, simulation, and human videos.
 
-I received my master’s degree in Computer Technology from **East China Normal University** in 2026. At the **Machine Intelligence and Vision (MIV) Lab**, I studied embodied AI and multimodal learning under the supervision of Professors Guixu Zhang and Faming Fang.
+During my master’s at **East China Normal University**, I studied embodied AI and multimodal learning in the **Machine Intelligence and Vision (MIV) Lab** under the supervision of Professors Guixu Zhang and Faming Fang.
